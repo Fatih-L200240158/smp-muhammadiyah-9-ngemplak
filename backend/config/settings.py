@@ -76,7 +76,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 if DATABASE_URL:
     DATABASES = {
-        "default": dj_database_url.parse(DATABASE_URL, conn_max_age=600)
+        "default": dj_database_url.parse(DATABASE_URL, conn_max_age=0, disable_server_side_cursors=True)
     }
 else:
     DATABASES = {
@@ -108,6 +108,23 @@ STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
+
+if os.getenv("S3_ACCESS_KEY_ID"):
+    bucket = os.getenv("S3_BUCKET_NAME", "media")
+    STORAGES["default"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": bucket,
+            "endpoint_url": os.getenv("S3_ENDPOINT_URL"),
+            "region_name": os.getenv("S3_REGION_NAME"),
+            "access_key": os.getenv("S3_ACCESS_KEY_ID"),
+            "secret_key": os.getenv("S3_SECRET_ACCESS_KEY"),
+            "addressing_style": "path",
+            "file_overwrite": False,
+            "querystring_auth": False,
+            "custom_domain": f"{os.getenv('SUPABASE_PROJECT_REF')}.supabase.co/storage/v1/object/public/{bucket}",
+        },
+    }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
