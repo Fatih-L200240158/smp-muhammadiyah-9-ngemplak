@@ -14,13 +14,15 @@ SMP Muhammadiyah 9 Ngemplak · AUM Pendidikan · Ngemplak, Boyolali · Induk: PC
 | Data | Sumber | Tanggal diambil |
 |---|---|---|
 | Profil, visi, misi | [Instagram @smpmuh9ngemplak](https://www.instagram.com/smpmuh9ngemplak) | 28 Desember 2026 |
-| Layanan/ekstrakurikuler | Postingan Instagram @NAMA_AKUN ([tautan](URL_POSTINGAN)) | 28 Desember 2026 |
-| Berita dan agenda | Postingan Instagram @NAMA_AKUN ([tautan](URL_POSTINGAN)) | 28 Desember 2026 |
-| Foto kegiatan | Instagram @NAMA_AKUN | 28 Desember 2026 |
+| Layanan/ekstrakurikuler | Postingan Instagram @smpmuh9ngemplak | 28 Desember 2026 |
+| Berita dan agenda | Postingan Instagram @smpmuh9ngemplak | 28 Desember 2026 |
+| Foto kegiatan | Instagram @smpmuh9ngemplak | 28 Desember 2026 |
 Izin foto/data: ... (nama pengurus, atau "belum ada")
 
 ## Kode yang Dipakai Ulang
 Tidak ada
+
+
 
 ## Arsitektur
 ```mermaid
@@ -95,4 +97,5 @@ Access token berlaku 2 jam dan diperbarui dengan refresh token (7 hari).
 Jika refresh token kedaluwarsa, pengguna harus login ulang.
 
 ## Akun Demo
-Dikirim Melalui Classroom.
+Username : admin123
+Passsword : goonsday789
